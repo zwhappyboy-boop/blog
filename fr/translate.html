@@ -85,7 +85,7 @@ body.dark .tr-label{color:#aebad0}
 
 <header><b id="brand" data-href="../index.html" onclick="location.href='../index.html'">馃О <span data-t="brand">Bo卯te 脿 Outils Universelle</span><nav id="navmenus"></nav><div class="navright"><label class="langlabel" for="lang" data-t="langLabel">Langue</label>
 <select id="lang"><option value="zh-CN">涓枃</option><option value="en">English</option><option value="ja">鏃ユ湰瑾?/option><option value="ko">頃滉淡鞏?/option><option value="es">Espa帽ol</option><option value="fr" selected>Fran莽ais</option><option value="de">Deutsch</option><option value="pt">Portugu锚s</option></select><button id="theme">馃寵</button></div></header>
-<section class="hero"><small data-t="eyebrow">Gratuit 路 Rapide 路 Confidentialit茅 First</small><h1 data-t="trTitle">Traduction IA Pro</h1><p data-t="trDesc">Glossaire personnalis茅, styles pr茅d茅finis, comparaison c么te 脿 c么te 鈥?traduction professionnelle avec AI</p></section>
+<section class="hero"><small data-t="eyebrow">Gratuit 路 Rapide 路 Confidentialit茅 First</small><h1 data-t="trTitle">Traduction IA Pro</h1><p data-t="trDesc">Glossaire personnalis茅, styles pr茅d茅finis, comparaison c么te 脿 c么te 鈥?traduction professionnelle avec AI</p></section><section class="aboutbox"><h2 data-t="aboutTitle">Mode d'emploi</h2><p data-t="tip_ai">Connexion internet requise ; 5 Mo maximum par fichier. Les fichiers sont supprimés juste après le traitement.</p><p data-t="priv_cloud">Les fichiers sont traités temporairement via une API chiffrée, sans conservation.</p></section>
 
 <div id="tr-app">
   <div class="tr-notice" data-t="trNotice">Cet outil utilise la traduction cloud AI. Seul le texte est envoy茅 aux serveurs IA. Les documents originaux ne sont pas t茅l茅vers茅s.Prend en charge le glossaire obligatoire, 4 styles pr茅d茅finis, export comparatif, maximum 50 000 caract猫res par demande.</div>
@@ -163,4 +163,241 @@ body.dark .tr-label{color:#aebad0}
 <footer>漏 2026 All-in-One Online Tools 路 <a href="#" data-page="privacy" data-t="privacy">闅愮鏀跨瓥</a> 路 <a href="#" data-page="terms" data-t="terms">鏈嶅姟鏉℃</a> 路 <a href="#" data-page="contact" data-t="contact">鑱旂郴鎴戜滑</a></footer><div id="modal" class="modal"><div class="box"><button id="close">脳</button><h2 id="mt"></h2><p id="md"></p><div id="mb"></div></div></div>
 <script>window.pageLang="fr"</script>
 <script src="../script.js?v=20260928c"></script>
-<script>!function(){const t=document.querySelector("#tr-app");if(!t)return;const e=t.querySelector("#trSrcLang"),r=t.querySelector("#trTgtLang"),o=t.querySelector("#trInput"),a=t.querySelector("#trOutput"),l=t.querySelector("#trRun"),n=t.querySelector("#trCopy"),s=t.querySelector("#trClear"),c=t.querySelector("#trSwap"),i=t.querySelector("#trLoading"),u=t.querySelector("#trStatus"),d=t.querySelector("#trCharCount"),y=t.querySelector("#trGlossary"),p=t.querySelector("#trGlossaryHead"),g=t.querySelector("#trGlossaryRows"),m=t.querySelector("#trGlossaryAdd"),S=t.querySelector("#trGlossaryCount"),h=t.querySelector("#trCompare"),f=t.querySelector("#trCompareBody"),C=t.querySelectorAll(".tr-style-btn");function v(){return window.__tt?window.__tt():{trInputPlaceholder:"",trOutputPlaceholder:"",trTranslating:"",trTranslate:"Translate",trCopy:"Copy",trClear:"Clear",trSwap:"Swap",trAddTerm:"+ Add term",trGlossaryTitle:"Glossary",trCompareTitle:"Compare",trSourceLabel:"Source",trResultLabel:"Result",trAutoDetect:"Auto detect",trStyleFormal:"Formal",trStyleAcademic:"Academic",trStyleCasual:"Casual",trStyleMarketing:"Marketing",trNotice:"",noFile:"No file",trDone:"Done",trCopied:"Copied!",trFailed:"Translation failed",trEmpty:"Please enter text to translate",trTooLong:"Text too long (max 50000 chars)",trAddTermPlaceholder:"术语"}}let T="formal",q="",w="";function L(){const t=g.querySelectorAll(".tr-glossary-row").length;S.textContent="("+t+")"}function x(){const t=g.querySelectorAll(".tr-glossary-row"),e=[];return t.forEach(t=>{const r=t.querySelector(".tr-g-src").value.trim(),o=t.querySelector(".tr-g-tgt").value.trim();r&&o&&e.push([r,o])}),e}function b(t,e){t?(u.style.display="block",u.textContent=t,u.classList.toggle("err",!!e)):u.style.display="none"}function k(t){return t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}function A(t){return t.split(/(?<=[.!?。！？\n])\s*/).filter(t=>t.trim())}C.forEach(t=>{t.onclick=()=>{C.forEach(t=>t.classList.remove("active")),t.classList.add("active"),T=t.dataset.style}}),o.addEventListener("input",()=>{const t=o.value.length;d.textContent=t,d.style.color=t>5e4?"#e53e3e":""}),p.onclick=()=>y.classList.toggle("open"),m.onclick=()=>function(t,e){const r=v(),o=document.createElement("div");o.className="tr-glossary-row",o.innerHTML=`<input type="text" placeholder="${r.trSourceLabel||"Source"}" class="tr-g-src" value="${t||""}"><span class="tr-glossary-arrow">→</span><input type="text" placeholder="${r.trResultLabel||"Result"}" class="tr-g-tgt" value="${e||""}"><button class="tr-glossary-del">×</button>`,o.querySelector(".tr-glossary-del").onclick=()=>{o.remove(),L()},g.appendChild(o),L()}("",""),l.onclick=async function(){const t=o.value.trim(),s=v();if(!t)return void b(s.trEmpty||"Please enter text",!0);if(t.length>5e4)return void b(s.trTooLong||"Too long",!0);w=t,q="",l.disabled=!0,i.classList.add("show"),a.className="tr-output loading",a.textContent=s.trTranslating||"Translating…",b(""),n.disabled=!0,h.style.display="none";const c={text:t,sourceLang:e.value,targetLang:r.value,glossary:x(),style:T};try{const t=await fetch("https://api.zhouyixuan.com/api/gemini/translate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(c)});if(!t.ok){let e="HTTP "+t.status;try{e=(await t.json()).error||e}catch(t){}throw new Error(e)}const e=t.body.getReader(),r=new TextDecoder;let o="",l=!0;for(;;){const{done:t,value:n}=await e.read();if(t)break;o+=r.decode(n,{stream:!0});const s=o.split("\n");o=s.pop();for(const t of s){if(!t.startsWith("data: "))continue;const e=t.slice(6).trim();if("[DONE]"!==e)try{const t=JSON.parse(e),r=t.candidates&&t.candidates[0]&&t.candidates[0].content?t.candidates[0].content.parts.map(t=>t.text||"").join(""):"";r&&(l&&(a.className="tr-output",a.innerHTML="",l=!1),q+=r,a.innerHTML=k(q)+'<span class="cursor"></span>')}catch(t){}}}a.innerHTML=k(q),i.classList.remove("show"),q?(n.disabled=!1,b(s.trDone||"Done",!1),function(t,e){const r=A(t),o=A(e),a=Math.max(r.length,o.length);let l="";for(let t=0;t<a;t++)l+="<tr><td>"+k(r[t]||"")+"</td><td>"+k(o[t]||"")+"</td></tr>";f.innerHTML=l,h.style.display="block"}(w,q)):(a.className="tr-output loading",a.textContent=s.trOutputPlaceholder||"Translation result…",b(s.trFailed||"Failed",!0))}catch(t){i.classList.remove("show"),a.className="tr-output loading",a.textContent=(s.trFailed||"Failed")+": "+t.message,b(s.trFailed||"Failed",!0)}finally{l.disabled=!1}},n.onclick=async()=>{if(q)try{await navigator.clipboard.writeText(q);const t=v(),e=n.textContent;n.textContent=t.trCopied||"Copied!",setTimeout(()=>{n.textContent=e},1500)}catch(t){}},s.onclick=()=>{o.value="",a.className="tr-output",a.textContent=v().trOutputPlaceholder||"",q="",w="",d.textContent="0",n.disabled=!0,h.style.display="none",b("")},c.onclick=()=>{const t=e.value;e.value=r.value,r.value=t||"en",q&&(o.value=q,o.dispatchEvent(new Event("input")))}}();</script></body></html>
+<script>
+(function(){
+const WORKER_URL="https://api.zhouyixuan.com";
+const MAX_CHARS=50000;
+
+const container=document.querySelector('#tr-app');
+if(!container)return;
+const srcLangEl=container.querySelector('#trSrcLang');
+const tgtLangEl=container.querySelector('#trTgtLang');
+const inputEl=container.querySelector('#trInput');
+const outputEl=container.querySelector('#trOutput');
+const runBtn=container.querySelector('#trRun');
+const copyBtn=container.querySelector('#trCopy');
+const clearBtn=container.querySelector('#trClear');
+const swapBtn=container.querySelector('#trSwap');
+const loadingEl=container.querySelector('#trLoading');
+const statusEl=container.querySelector('#trStatus');
+const charCountEl=container.querySelector('#trCharCount');
+const glossaryEl=container.querySelector('#trGlossary');
+const glossaryHead=container.querySelector('#trGlossaryHead');
+const glossaryRows=container.querySelector('#trGlossaryRows');
+const glossaryAdd=container.querySelector('#trGlossaryAdd');
+const glossaryCountEl=container.querySelector('#trGlossaryCount');
+const compareEl=container.querySelector('#trCompare');
+const compareBody=container.querySelector('#trCompareBody');
+const styleBtns=container.querySelectorAll('.tr-style-btn');
+
+function T(){return window.__tt?window.__tt():{trInputPlaceholder:'',trOutputPlaceholder:'',trTranslating:'',trTranslate:'Translate',trCopy:'Copy',trClear:'Clear',trSwap:'Swap',trAddTerm:'+ Add term',trGlossaryTitle:'Glossary',trCompareTitle:'Compare',trSourceLabel:'Source',trResultLabel:'Result',trAutoDetect:'Auto detect',trStyleFormal:'Formal',trStyleAcademic:'Academic',trStyleCasual:'Casual',trStyleMarketing:'Marketing',trNotice:'',noFile:'No file',trDone:'Done',trCopied:'Copied!',trFailed:'Translation failed',trEmpty:'Please enter text to translate',trTooLong:'Text too long (max 50000 chars)',trAddTermPlaceholder:'鏈'}}
+
+let currentStyle='formal';
+let translatedText='';
+let sourceText='';
+
+// 椋庢牸鍒囨崲
+styleBtns.forEach(btn=>{
+  btn.onclick=()=>{
+    styleBtns.forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    currentStyle=btn.dataset.style;
+  };
+});
+
+// 瀛楁暟缁熻
+inputEl.addEventListener('input',()=>{
+  const len=inputEl.value.length;
+  charCountEl.textContent=len;
+  if(len>MAX_CHARS){charCountEl.style.color='#e53e3e'}else{charCountEl.style.color=''}
+});
+
+// 鏈琛ㄦ姌鍙?glossaryHead.onclick=()=>glossaryEl.classList.toggle('open');
+
+// 娣诲姞鏈琛?function addGlossaryRow(src,tgt){
+  const t=T();
+  const row=document.createElement('div');
+  row.className='tr-glossary-row';
+  row.innerHTML=`<input type="text" placeholder="${t.trSourceLabel||'Source'}" class="tr-g-src" value="${src||''}"><span class="tr-glossary-arrow">鈫?/span><input type="text" placeholder="${t.trResultLabel||'Result'}" class="tr-g-tgt" value="${tgt||''}"><button class="tr-glossary-del">脳</button>`;
+  row.querySelector('.tr-glossary-del').onclick=()=>{row.remove();updateGlossaryCount()};
+  glossaryRows.appendChild(row);
+  updateGlossaryCount();
+}
+glossaryAdd.onclick=()=>addGlossaryRow('','');
+
+function updateGlossaryCount(){
+  const n=glossaryRows.querySelectorAll('.tr-glossary-row').length;
+  glossaryCountEl.textContent='('+n+')';
+}
+
+// 鏀堕泦鏈琛?function getGlossary(){
+  const rows=glossaryRows.querySelectorAll('.tr-glossary-row');
+  const g=[];
+  rows.forEach(r=>{
+    const s=r.querySelector('.tr-g-src').value.trim();
+    const t=r.querySelector('.tr-g-tgt').value.trim();
+    if(s&&t)g.push([s,t]);
+  });
+  return g;
+}
+
+function setStatus(msg,err){
+  if(!msg){statusEl.style.display='none';return}
+  statusEl.style.display='block';
+  statusEl.textContent=msg;
+  statusEl.classList.toggle('err',!!err);
+}
+
+// SSE 娴佸紡缈昏瘧
+async function streamTranslate(){
+  const text=inputEl.value.trim();
+  const t=T();
+  if(!text){setStatus(t.trEmpty||'Please enter text',true);return}
+  if(text.length>MAX_CHARS){setStatus(t.trTooLong||'Too long',true);return}
+
+  sourceText=text;
+  translatedText='';
+  runBtn.disabled=true;
+  loadingEl.classList.add('show');
+  outputEl.className='tr-output loading';
+  outputEl.textContent=t.trTranslating||'Translating鈥?;
+  setStatus('');
+  copyBtn.disabled=true;
+  compareEl.style.display='none';
+
+  const body={
+    text:text,
+    sourceLang:srcLangEl.value,
+    targetLang:tgtLangEl.value,
+    glossary:getGlossary(),
+    style:currentStyle,
+  };
+
+  try{
+    const resp=await fetch(WORKER_URL+'/api/gemini/translate',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(body),
+    });
+    if(!resp.ok){
+      let msg='HTTP '+resp.status;
+      try{const j=await resp.json();msg=j.error||msg}catch(e){}
+      throw new Error(msg);
+    }
+
+    // 璇诲彇 SSE 娴?    const reader=resp.body.getReader();
+    const decoder=new TextDecoder();
+    let buffer='';
+    let firstChunk=true;
+
+    while(true){
+      const {done,value}=await reader.read();
+      if(done)break;
+      buffer+=decoder.decode(value,{stream:true});
+      const lines=buffer.split('\n');
+      buffer=lines.pop();
+
+      for(const line of lines){
+        if(!line.startsWith('data: '))continue;
+        const data=line.slice(6).trim();
+        if(data==='[DONE]')continue;
+        try{
+          const j=JSON.parse(data);
+          const chunk=j.candidates&&j.candidates[0]&&j.candidates[0].content?j.candidates[0].content.parts.map(p=>p.text||'').join(''):'';
+          if(chunk){
+            if(firstChunk){
+              outputEl.className='tr-output';
+              outputEl.innerHTML='';
+              firstChunk=false;
+            }
+            translatedText+=chunk;
+            outputEl.innerHTML=escapeHtml(translatedText)+'<span class="cursor"></span>';
+          }
+        }catch(e){}
+      }
+    }
+
+    outputEl.innerHTML=escapeHtml(translatedText);
+    loadingEl.classList.remove('show');
+
+    if(translatedText){
+      copyBtn.disabled=false;
+      setStatus(t.trDone||'Done',false);
+      renderCompare(sourceText,translatedText);
+    }else{
+      outputEl.className='tr-output loading';
+      outputEl.textContent=t.trOutputPlaceholder||'Translation result鈥?;
+      setStatus(t.trFailed||'Failed',true);
+    }
+  }catch(err){
+    loadingEl.classList.remove('show');
+    outputEl.className='tr-output loading';
+    outputEl.textContent=(t.trFailed||'Failed')+': '+err.message;
+    setStatus(t.trFailed||'Failed',true);
+  }finally{
+    runBtn.disabled=false;
+  }
+}
+
+function escapeHtml(s){
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// 閫愬彞瀵圭収
+function renderCompare(src,tgt){
+  const srcSentences=splitSentences(src);
+  const tgtSentences=splitSentences(tgt);
+  const maxLen=Math.max(srcSentences.length,tgtSentences.length);
+  let html='';
+  for(let i=0;i<maxLen;i++){
+    html+='<tr><td>'+escapeHtml(srcSentences[i]||'')+'</td><td>'+escapeHtml(tgtSentences[i]||'')+'</td></tr>';
+  }
+  compareBody.innerHTML=html;
+  compareEl.style.display='block';
+}
+
+function splitSentences(text){
+  // 鎸夊彞鍙?闂彿/鎰熷徆鍙?鎹㈣鍒嗗彞锛屼繚鐣欏垎闅旂
+  return text.split(/(?<=[.!?銆傦紒锛焅n])\s*/).filter(s=>s.trim());
+}
+
+runBtn.onclick=streamTranslate;
+
+// 澶嶅埗璇戞枃
+copyBtn.onclick=async()=>{
+  if(!translatedText)return;
+  try{
+    await navigator.clipboard.writeText(translatedText);
+    const t=T();
+    const orig=copyBtn.textContent;
+    copyBtn.textContent=t.trCopied||'Copied!';
+    setTimeout(()=>{copyBtn.textContent=orig},1500);
+  }catch(e){}
+};
+
+// 娓呯┖
+clearBtn.onclick=()=>{
+  inputEl.value='';
+  outputEl.className='tr-output';
+  outputEl.textContent=T().trOutputPlaceholder||'';
+  translatedText='';
+  sourceText='';
+  charCountEl.textContent='0';
+  copyBtn.disabled=true;
+  compareEl.style.display='none';
+  setStatus('');
+};
+
+// 浜ゆ崲璇█
+swapBtn.onclick=()=>{
+  const sv=srcLangEl.value;
+  srcLangEl.value=tgtLangEl.value;
+  tgtLangEl.value=sv||'en';
+  if(translatedText){
+    inputEl.value=translatedText;
+    inputEl.dispatchEvent(new Event('input'));
+  }
+};
+
+})();
+</script></body></html>
