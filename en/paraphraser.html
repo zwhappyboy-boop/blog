@@ -51,7 +51,7 @@ body.dark .pa-label{color:#aebad0}
 
 <header><b id="brand" data-href="../index.html" onclick="location.href='../index.html'">馃О <span data-t="brand">涓囪兘宸ュ叿绠?/span></b><nav id="navmenus"></nav><div class="navright"><label class="langlabel" for="lang" data-t="langLabel">璇█閫夋嫨</label>
 <select id="lang"><option value="zh-CN">涓枃</option><option value="en" selected>English</option><option value="ja">鏃ユ湰瑾?/option><option value="ko">頃滉淡鞏?/option><option value="es">Espa帽ol</option><option value="fr">Fran莽ais</option><option value="de">Deutsch</option><option value="pt">Portugu锚s</option></select><button id="theme">馃寵</button></div></header>
-<section class="hero"><small data-t="eyebrow">鍏嶈垂 路 蹇€?路 闅愮浼樺厛</small><h1 data-t="paTitle">AI 鏂囧瓧鏀瑰啓</h1><p data-t="paDesc">鍚屼箟鏀瑰啓 路 鍙ュ紡鍙樻崲 路 璇皟璋冩暣锛孉I 椹卞姩鐨勬櫤鑳芥枃瀛楁敼鍐欏伐浣滃彴</p></section>
+<section class="hero"><small data-t="eyebrow">鍏嶈垂 路 蹇€?路 闅愮浼樺厛</small><h1 data-t="paTitle">AI 鏂囧瓧鏀瑰啓</h1><p data-t="paDesc">鍚屼箟鏀瑰啓 路 鍙ュ紡鍙樻崲 路 璇皟璋冩暣锛孉I 椹卞姩鐨勬櫤鑳芥枃瀛楁敼鍐欏伐浣滃彴</p></section><section class="aboutbox"><h2 data-t="aboutTitle">How to use</h2><p data-t="tip_ai">Requires an internet connection; max 5MB per file. Files are deleted right after processing.</p><p data-t="priv_cloud">Files are processed temporarily via an encrypted API and never retained.</p></section>
 
 <div id="pa-app">
   <div class="pa-notice" data-t="paNotice">璇ュ伐鍏烽€氳繃 AI 浜戠澶勭悊锛屼粎鍙戦€佸緟鏀瑰啓鏂囨湰鑷?AI 鏈嶅姟鍣紝涓嶄笂浼犲師濮嬫枃妗ｃ€傛敮鎸佹爣鍑嗐€佹祦鐣呫€佹寮忋€佸垱鎰忓洓绉嶆敼鍐欓鏍硷紝鍗曟涓婇檺 5000 瀛楃銆?/div>
@@ -87,4 +87,162 @@ body.dark .pa-label{color:#aebad0}
 <footer>漏 2026 All-in-One Online Tools 路 <a href="#" data-page="privacy" data-t="privacy">闅愮鏀跨瓥</a> 路 <a href="#" data-page="terms" data-t="terms">鏈嶅姟鏉℃</a> 路 <a href="#" data-page="contact" data-t="contact">鑱旂郴鎴戜滑</a></footer><div id="modal" class="modal"><div class="box"><button id="close">脳</button><h2 id="mt"></h2><p id="md"></p><div id="mb"></div></div></div>
 <script>window.pageLang="en"</script>
 <script src="../script.js?v=20260928c"></script>
-<script>!function(){const e=document.querySelector("#pa-app");if(!e)return;const t=e.querySelector("#paInput"),a=e.querySelector("#paOutput"),n=e.querySelector("#paRun"),o=e.querySelector("#paCopy"),r=e.querySelector("#paClear"),s=e.querySelector("#paLoading"),i=e.querySelector("#paStatus"),c=e.querySelector("#paCharCount"),l=e.querySelectorAll(".pa-style-btn");function p(){return window.__tt?window.__tt():{}}let d="standard",u="";const h={standard:"Paraphrase the text using standard language. Keep the same meaning but use different words and sentence structures. Maintain a balanced tone.",fluency:"Paraphrase the text to be more fluent and natural. Improve readability, smooth transitions, and flow. Keep the same meaning.",formal:"Paraphrase the text in a formal, professional tone. Use sophisticated vocabulary and complex sentence structures. Suitable for academic or business writing.",creative:"Paraphrase the text creatively. Use vivid imagery, metaphors, and varied sentence patterns. Make it engaging and expressive while preserving the core message."};function g(e,t){e?(i.style.display="block",i.textContent=e,i.classList.toggle("err",!!t)):i.style.display="none"}function m(e){return e.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}l.forEach(e=>{e.onclick=()=>{l.forEach(e=>e.classList.remove("active")),e.classList.add("active"),d=e.dataset.style}}),t.addEventListener("input",()=>{const e=t.value.length;c.textContent=e,c.style.color=e>5e3?"#e53e3e":""}),n.onclick=async function(){const e=t.value.trim(),r=p();if(!e)return void g(r.paEmpty||"Please enter text",!0);if(e.length>5e3)return void g(r.paTooLong||"Too long",!0);u="",n.disabled=!0,s.classList.add("show"),a.className="pa-output loading",a.textContent=r.paProcessing||"Paraphrasing…",g(""),o.disabled=!0;const i={prompt:`You are a professional paraphrasing tool. Rewrite the following text and output ONLY the rewritten version, no explanations.\nStyle: ${h[d]}\nPreserve the original meaning. Do not add or remove information. Change words, sentence structure, and phrasing.\n\n--- TEXT TO PARAPHRASE ---\n${e}`};try{const e=await fetch("https://api.zhouyixuan.com/api/gemini/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(i)});if(!e.ok){let t="HTTP "+e.status;try{t=(await e.json()).error||t}catch(e){}throw new Error(t)}const t=e.body.getReader(),n=new TextDecoder;let c="",l=!0;for(;;){const{done:e,value:o}=await t.read();if(e)break;c+=n.decode(o,{stream:!0});const r=c.split("\n");c=r.pop();for(const e of r){if(!e.startsWith("data: "))continue;const t=e.slice(6).trim();if("[DONE]"!==t)try{const e=JSON.parse(t),n=e.candidates&&e.candidates[0]&&e.candidates[0].content?e.candidates[0].content.parts.map(e=>e.text||"").join(""):"";n&&(l&&(a.className="pa-output",a.innerHTML="",l=!1),u+=n,a.innerHTML=m(u)+'<span class="cursor"></span>')}catch(e){}}}a.innerHTML=m(u),s.classList.remove("show"),u?(o.disabled=!1,g(r.paDone||"Done",!1)):(a.className="pa-output loading",a.textContent=r.paOutputPlaceholder||"Result…",g(r.paFailed||"Failed",!0))}catch(e){s.classList.remove("show"),a.className="pa-output loading",a.textContent=(r.paFailed||"Failed")+": "+e.message,g(r.paFailed||"Failed",!0)}finally{n.disabled=!1}},o.onclick=async()=>{if(u)try{await navigator.clipboard.writeText(u);const e=p(),t=o.textContent;o.textContent=e.paCopied||"Copied!",setTimeout(()=>{o.textContent=t},1500)}catch(e){}},r.onclick=()=>{t.value="",a.className="pa-output",a.textContent=p().paOutputPlaceholder||"",u="",c.textContent="0",o.disabled=!0,g("")}}();</script></body></html>
+<script>
+(function(){
+const WORKER_URL="https://api.zhouyixuan.com";
+const MAX_CHARS=5000;
+
+const container=document.querySelector('#pa-app');
+if(!container)return;
+const inputEl=container.querySelector('#paInput');
+const outputEl=container.querySelector('#paOutput');
+const runBtn=container.querySelector('#paRun');
+const copyBtn=container.querySelector('#paCopy');
+const clearBtn=container.querySelector('#paClear');
+const loadingEl=container.querySelector('#paLoading');
+const statusEl=container.querySelector('#paStatus');
+const charCountEl=container.querySelector('#paCharCount');
+const styleBtns=container.querySelectorAll('.pa-style-btn');
+
+function T(){return window.__tt?window.__tt():{}}
+let currentStyle='standard';
+let paraphrasedText='';
+
+const STYLE_DESC={
+  standard:'Paraphrase the text using standard language. Keep the same meaning but use different words and sentence structures. Maintain a balanced tone.',
+  fluency:'Paraphrase the text to be more fluent and natural. Improve readability, smooth transitions, and flow. Keep the same meaning.',
+  formal:'Paraphrase the text in a formal, professional tone. Use sophisticated vocabulary and complex sentence structures. Suitable for academic or business writing.',
+  creative:'Paraphrase the text creatively. Use vivid imagery, metaphors, and varied sentence patterns. Make it engaging and expressive while preserving the core message.',
+};
+
+styleBtns.forEach(btn=>{
+  btn.onclick=()=>{
+    styleBtns.forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    currentStyle=btn.dataset.style;
+  };
+});
+
+inputEl.addEventListener('input',()=>{
+  const len=inputEl.value.length;
+  charCountEl.textContent=len;
+  if(len>MAX_CHARS)charCountEl.style.color='#e53e3e';else charCountEl.style.color='';
+});
+
+function setStatus(msg,err){
+  if(!msg){statusEl.style.display='none';return}
+  statusEl.style.display='block';
+  statusEl.textContent=msg;
+  statusEl.classList.toggle('err',!!err);
+}
+
+function escapeHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+
+async function streamParaphrase(){
+  const text=inputEl.value.trim();
+  const t=T();
+  if(!text){setStatus(t.paEmpty||'Please enter text',true);return}
+  if(text.length>MAX_CHARS){setStatus(t.paTooLong||'Too long',true);return}
+
+  paraphrasedText='';
+  runBtn.disabled=true;
+  loadingEl.classList.add('show');
+  outputEl.className='pa-output loading';
+  outputEl.textContent=t.paProcessing||'Paraphrasing鈥?;
+  setStatus('');
+  copyBtn.disabled=true;
+
+  const prompt=`You are a professional paraphrasing tool. Rewrite the following text and output ONLY the rewritten version, no explanations.
+Style: ${STYLE_DESC[currentStyle]}
+Preserve the original meaning. Do not add or remove information. Change words, sentence structure, and phrasing.
+
+--- TEXT TO PARAPHRASE ---
+${text}`;
+
+  const body={prompt:prompt};
+
+  try{
+    const resp=await fetch(WORKER_URL+'/api/gemini/ask',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(body),
+    });
+    if(!resp.ok){
+      let msg='HTTP '+resp.status;
+      try{const j=await resp.json();msg=j.error||msg}catch(e){}
+      throw new Error(msg);
+    }
+
+    const reader=resp.body.getReader();
+    const decoder=new TextDecoder();
+    let buffer='';
+    let firstChunk=true;
+
+    while(true){
+      const{done,value}=await reader.read();
+      if(done)break;
+      buffer+=decoder.decode(value,{stream:true});
+      const lines=buffer.split('\n');
+      buffer=lines.pop();
+
+      for(const line of lines){
+        if(!line.startsWith('data: '))continue;
+        const data=line.slice(6).trim();
+        if(data==='[DONE]')continue;
+        try{
+          const j=JSON.parse(data);
+          const chunk=j.candidates&&j.candidates[0]&&j.candidates[0].content?j.candidates[0].content.parts.map(p=>p.text||'').join(''):'';
+          if(chunk){
+            if(firstChunk){outputEl.className='pa-output';outputEl.innerHTML='';firstChunk=false}
+            paraphrasedText+=chunk;
+            outputEl.innerHTML=escapeHtml(paraphrasedText)+'<span class="cursor"></span>';
+          }
+        }catch(e){}
+      }
+    }
+
+    outputEl.innerHTML=escapeHtml(paraphrasedText);
+    loadingEl.classList.remove('show');
+
+    if(paraphrasedText){
+      copyBtn.disabled=false;
+      setStatus(t.paDone||'Done',false);
+    }else{
+      outputEl.className='pa-output loading';
+      outputEl.textContent=t.paOutputPlaceholder||'Result鈥?;
+      setStatus(t.paFailed||'Failed',true);
+    }
+  }catch(err){
+    loadingEl.classList.remove('show');
+    outputEl.className='pa-output loading';
+    outputEl.textContent=(t.paFailed||'Failed')+': '+err.message;
+    setStatus(t.paFailed||'Failed',true);
+  }finally{
+    runBtn.disabled=false;
+  }
+}
+
+runBtn.onclick=streamParaphrase;
+
+copyBtn.onclick=async()=>{
+  if(!paraphrasedText)return;
+  try{
+    await navigator.clipboard.writeText(paraphrasedText);
+    const t=T();
+    const orig=copyBtn.textContent;
+    copyBtn.textContent=t.paCopied||'Copied!';
+    setTimeout(()=>{copyBtn.textContent=orig},1500);
+  }catch(e){}
+};
+
+clearBtn.onclick=()=>{
+  inputEl.value='';
+  outputEl.className='pa-output';
+  outputEl.textContent=T().paOutputPlaceholder||'';
+  paraphrasedText='';
+  charCountEl.textContent='0';
+  copyBtn.disabled=true;
+  setStatus('');
+};
+})();
+</script></body></html>
