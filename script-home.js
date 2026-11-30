@@ -113,9 +113,9 @@ function render(){
     return '<div class="tool'+(withId&&flash===t.idx?' flash':'')+'"'+(withId?' id="t'+t.idx+'"':'')+'>'+
       '<a class="lnk" href="'+toolUrl(t)+'" data-id="'+t.idx+'">'+
       '<span class="ic" aria-hidden="true">'+t.emoji+'</span>'+
-      '<span class="nm">'+esc(toolName(t))+'</span></a>'+
+      '<span class="tx"><span class="nm">'+esc(toolName(t))+'</span></span></a>'+
       tag+
-      '<button class="fav" data-id="'+t.idx+'" aria-pressed="'+on+'" aria-label="'+(on?(k==='zh-CN'?'取消收藏':'Remove from favorites'):(k==='zh-CN'?'收藏':'Add to favorites'))+'" title="'+(on?(k==='zh-CN'?'取消收藏':'Remove from favorites'):(k==='zh-CN'?'收藏':'Add to favorites'))+'">'+(on?'★':'☆')+'</button></div>';
+      '<button class="fav" data-id="'+t.idx+'" aria-pressed="'+on+'" aria-label="'+(on?(k==='zh-CN'?'取消收藏':'Remove from favorites'):(k==='zh-CN'?'收藏':'Add to favorites'))+'" title="'+(on?(k==='zh-CN'?'取消收藏':'Remove from favorites'):(k==='zh-CN'?'收藏':'Add to favorites'))+'">'+(on?'★':'☆')+'</button>'+'<span class="ds">'+esc(toolDesc(t))+'</span></div>';
   };
 
   if(cat==='all'&&!ql&&!lo){
