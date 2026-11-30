@@ -61,7 +61,7 @@ body.dark .aa-placeholder{color:#64748b}
 
 <header><b id="brand" data-href="index.html" onclick="location.href='index.html'">馃О <span data-t="brand">氇摖 韴检潣 霃勱惮靸侅瀽</span></b><nav id="navmenus"></nav><div class="navright"><label class="langlabel" for="lang" data-t="langLabel">璇█閫夋嫨</label>
 <select id="lang"><option value="zh-CN" selected>涓枃</option><option value="en">English</option><option value="ja">鏃ユ湰瑾?/option><option value="ko">頃滉淡鞏?/option><option value="es">Espa帽ol</option><option value="fr">Fran莽ais</option><option value="de">Deutsch</option><option value="pt">Portugu锚s</option></select><button id="theme">馃寵</button></div></header>
-<section class="hero"><small data-t="eyebrow">氍措 路 牍犽ジ 路 臧滌澑鞝曤炒 鞖办劆</small><h1 data-t="audioTitle">鞓る敂鞓?AI 攵勳劃</h1><p data-t="audioDesc">鞓る敂鞓るゼ 鞐呺霌滍晿氅? AI臧€ 鞚岇劚瓿?靻岆Μ毳?鞗愳晞毽?鞚错暣頃橃棳 韮€鞛勳姢韮攧 韨?雲疙姼毳?鞛愲彊 靸濎劚</p></section>
+<section class="hero"><small data-t="eyebrow">氍措 路 牍犽ジ 路 臧滌澑鞝曤炒 鞖办劆</small><h1 data-t="audioTitle">鞓る敂鞓?AI 攵勳劃</h1><p data-t="audioDesc">鞓る敂鞓るゼ 鞐呺霌滍晿氅? AI臧€ 鞚岇劚瓿?靻岆Μ毳?鞗愳晞毽?鞚错暣頃橃棳 韮€鞛勳姢韮攧 韨?雲疙姼毳?鞛愲彊 靸濎劚</p></section><section class="aboutbox"><h2 data-t="aboutTitle">사용 방법</h2><p data-t="tip_ai">인터넷 연결이 필요하며 파일당 5MB까지 가능합니다. 처리 후 즉시 삭제됩니다.</p><p data-t="priv_cloud">파일은 암호화된 API로 일시 처리되며 처리 후 저장되지 않습니다.</p></section>
 
 <div id="aa-app">
   <div class="aa-notice" data-t="audioNotice">璇ュ伐鍏烽€氳繃 AI 浜戠鍒嗘瀽锛岄煶棰戝皢涓婁紶鑷?AI 鏈嶅姟鍣ㄥ鐞嗭紝璇峰嬁涓婁紶娑夊瘑鎴栧惈鏁忔劅淇℃伅鐨勯煶棰戙€?b>鏀寔 MP3 / WAV / OGG / M4A / AAC / FLAC锛屽崟涓枃浠舵渶澶?50MB銆?/b></div>
@@ -85,4 +85,130 @@ body.dark .aa-placeholder{color:#64748b}
 <footer>漏 2026 All-in-One Online Tools 路 <a href="#" data-page="privacy" data-t="privacy">闅愮鏀跨瓥</a> 路 <a href="#" data-page="terms" data-t="terms">鏈嶅姟鏉℃</a> 路 <a href="#" data-page="contact" data-t="contact">鑱旂郴鎴戜滑</a></footer><div id="modal" class="modal"><div class="box"><button id="close">脳</button><h2 id="mt"></h2><p id="md"></p><div id="mb"></div></div></div>
 <script>window.pageLang="ko"</script>
 <script src="../script.js?v=20260928c"></script>
-<script>!function(){const a=52428800,t=document.querySelector("#aa-app");if(!t)return;const i=t.querySelector("#aaFile"),o=t.querySelector(".fname"),s=t.querySelector("#aaPlayer"),n=t.querySelector("#aaPlaceholder"),l=t.querySelector("#aaRun"),r=t.querySelector("#aaLoading"),c=t.querySelector("#aaStatus"),d=t.querySelector("#aaOut");if(!d)return;function u(){return window.__tt?window.__tt():e.en}function y(e,a){e?(c.style.display="block",c.textContent=e,c.classList.toggle("err",!!a)):c.style.display="none"}function m(e){const a=u();if(!e)return;let t="";e.title&&(t+="<h3>"+e.title+"</h3>"),e.summary&&(t+='<p class="asum">'+e.summary+"</p>");const i=(e.key_moments||[]).filter(e=>e&&e.time);i.length&&(t+='<p class="aa-moments-title">'+(a.audioKeyMoments||"Key Moments")+"</p>",i.forEach((e,a)=>{const i=parseInt(e.seconds,10),o=e.time||function(e){return String(Math.floor(e/60)).padStart(2,"0")+":"+String(e%60).padStart(2,"0")}(i);t+='<div class="aa-moment"><div class="aa-mh"><button class="aa-seek" data-idx="'+a+'" data-sec="'+(isFinite(i)?i:0)+'">▶ '+o+'</button><span class="aa-mt">'+(e.title||"")+"</span></div>"+(e.detail?'<div class="aa-md">'+e.detail+"</div>":"")+"</div>"})),d.innerHTML=t||'<div class="aa-empty">'+(a.audioEmpty||"")+"</div>",d.querySelectorAll(".aa-seek").forEach(e=>{e.addEventListener("click",function(){var e;e=parseFloat(this.dataset.sec),s&&"AUDIO"===s.tagName&&isFinite(e)&&e>=0&&(s.currentTime=e,s.play().catch(()=>{}))})})}t.querySelector(".aa-filelabel").addEventListener("click",function(e){e.target!==i&&(e.preventDefault(),e.stopPropagation(),i.click())},!0);let f=null;i.onchange=()=>{const e=i.files&&i.files[0];if(!e)return f=null,o.textContent=u().noFile||"",l.disabled=!0,void t.querySelector(".aa-filelabel").classList.remove("has-file");f=e,o.textContent=e.name,t.querySelector(".aa-filelabel").classList.add("has-file");const r=u();if(e.size>a)return y((r.audioTooLarge||"Audio too large")+": "+Math.round(e.size/1024/1024)+"MB",!0),void(l.disabled=!0);y("");const c=URL.createObjectURL(e);s.src=c,s.style.display="block",n.style.display="none",l.disabled=!1},l.onclick=async()=>{if(!f)return void alert(u().noFile||"no file");const e=u();if(f.size>a)return void y(e.audioTooLarge||"Audio too large",!0);l.disabled=!0,r.classList.add("show"),d.innerHTML='<div class="aa-empty" style="color:#2563eb">'+e.audioAnalyzing+"</div>",y("");const t=new FormData;t.append("audio",f);try{const a=await fetch("https://api.zhouyixuan.com/api/gemini/audio",{method:"POST",body:t});if(!a.ok){let e="HTTP "+a.status;try{e=(await a.json()).error||e}catch(e){}throw new Error(e)}m(await a.json()),r.classList.remove("show"),y(e.audioDone||"Done",!1)}catch(a){r.classList.remove("show"),d.innerHTML='<div class="aa-empty" style="color:#e53e3e">'+(e.audioFailed||"Analysis failed")+": "+a.message+"</div>",y("",!0)}finally{l.disabled=!1}}}();</script></body></html>
+<script>
+(function(){
+const WORKER_URL="https://api.zhouyixuan.com";
+const MAX_SIZE=50*1024*1024;   // 50MB
+
+const container=document.querySelector('#aa-app');
+if(!container)return;
+const fi=container.querySelector('#aaFile');
+const fl=container.querySelector('.fname');
+const player=container.querySelector('#aaPlayer');
+const placeholder=container.querySelector('#aaPlaceholder');
+const runBtn=container.querySelector('#aaRun');
+const loading=container.querySelector('#aaLoading');
+const statusEl=container.querySelector('#aaStatus');
+const outEl=container.querySelector('#aaOut');
+if(!outEl)return;
+
+function T(){return window.__tt?window.__tt():e.en}
+function setStatus(msg,err){
+  if(!msg){statusEl.style.display='none';return}
+  statusEl.style.display='block';
+  statusEl.textContent=msg;
+  statusEl.classList.toggle('err',!!err);
+}
+
+function fmtTime(sec){
+  sec=Math.max(0,Math.round(Number(sec)||0));
+  const m=Math.floor(sec/60),s=sec%60;
+  return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+
+// 鏅鸿兘璺宠浆闊抽鎾斁杩涘害
+function seekTo(seconds){
+  if(!player||player.tagName!=='AUDIO')return;
+  if(isFinite(seconds)&&seconds>=0){
+    player.currentTime=seconds;
+    player.play().catch(()=>{});
+  }
+}
+
+// 娓叉煋缁撴灉骞剁粦瀹氱偣鍑绘椂闂存埑浜嬩欢
+function renderResult(data){
+  const t=T();
+  if(!data)return;
+  let html='';
+  if(data.title)html+='<h3>'+data.title+'</h3>';
+  if(data.summary)html+='<p class="asum">'+data.summary+'</p>';
+  const moments=(data.key_moments||[]).filter(m=>m&&m.time);
+  if(moments.length){
+    html+='<p class="aa-moments-title">'+(t.audioKeyMoments||'Key Moments')+'</p>';
+    moments.forEach((m,i)=>{
+      const sec=parseInt(m.seconds,10);
+      const timeLabel=m.time||fmt(sec);
+      html+='<div class="aa-moment"><div class="aa-mh"><button class="aa-seek" data-idx="'+i+'" data-sec="'+(isFinite(sec)?sec:0)+'">鈻?'+timeLabel+'</button><span class="aa-mt">'+(m.title||'')+'</span></div>'+(m.detail?'<div class="aa-md">'+m.detail+'</div>':'')+'</div>';
+    });
+  }
+  outEl.innerHTML=html||'<div class="aa-empty">'+(t.audioEmpty||'')+'</div>';
+  // 缁戝畾鏃堕棿鎴宠烦杞?  outEl.querySelectorAll('.aa-seek').forEach(btn=>{
+    btn.addEventListener('click',function(){
+      seekTo(parseFloat(this.dataset.sec));
+    });
+  });
+}
+
+function fmt(sec){return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')}
+
+/* ===== 浜嬩欢缁戝畾 ===== */
+let currentFile=null;
+
+container.querySelector('.aa-filelabel').addEventListener('click',function(e){ if(e.target===fi)return; e.preventDefault();e.stopPropagation(); fi.click(); },true); 
+fi.onchange=()=>{
+  const f=fi.files&&fi.files[0];
+  if(!f){currentFile=null;fl.textContent=T().noFile||'';runBtn.disabled=true;container.querySelector('.aa-filelabel').classList.remove('has-file');return}
+  currentFile=f;
+  fl.textContent=f.name;
+  container.querySelector('.aa-filelabel').classList.add('has-file');
+  // 澶у皬鏍￠獙
+  const t=T();
+  if(f.size>MAX_SIZE){
+    setStatus((t.audioTooLarge||'Audio too large')+': '+Math.round(f.size/1024/1024)+'MB',true);
+    runBtn.disabled=true;
+    return;
+  }
+  setStatus('');
+  // 鏈湴棰勮鎾斁
+  const url=URL.createObjectURL(f);
+  player.src=url;
+  player.style.display='block';
+  placeholder.style.display='none';
+  runBtn.disabled=false;
+};
+
+runBtn.onclick=async()=>{
+  if(!currentFile){alert(T().noFile||'no file');return}
+  const t=T();
+  // 鍐嶆澶у皬鏍￠獙
+  if(currentFile.size>MAX_SIZE){setStatus((t.audioTooLarge||'Audio too large'),true);return}
+
+  runBtn.disabled=true;
+  loading.classList.add('show');
+  outEl.innerHTML='<div class="aa-empty" style="color:#2563eb">'+t.audioAnalyzing+'</div>';
+  setStatus('');
+
+  const formData=new FormData();
+  formData.append('audio',currentFile);
+
+  try{
+    const resp=await fetch(WORKER_URL+'/api/gemini/audio',{method:'POST',body:formData});
+    if(!resp.ok){
+      let msg='HTTP '+resp.status;
+      try{const j=await resp.json();msg=j.error||msg}catch(err){}
+      throw new Error(msg);
+    }
+    const data=await resp.json();
+    renderResult(data);
+    loading.classList.remove('show');
+    setStatus(t.audioDone||'Done',false);
+  }catch(err){
+    loading.classList.remove('show');
+    outEl.innerHTML='<div class="aa-empty" style="color:#e53e3e">'+(t.audioFailed||'Analysis failed')+': '+err.message+'</div>';
+    setStatus('',true);
+  }finally{
+    runBtn.disabled=false;
+  }
+};
+})();
+</script></body></html>
