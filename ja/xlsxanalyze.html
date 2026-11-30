@@ -72,7 +72,7 @@ body.dark .xa-status.err{color:#f8b4b4}
 
 <header><b id="brand" data-href="../index.html" onclick="location.href='../index.html'">馃О <span data-t="brand">涓囪兘銉勩兗銉儨銉冦偗銈?/span></b><nav id="navmenus"></nav><div class="navright"><label class="langlabel" for="lang" data-t="langLabel">瑷€瑾為伕鎶?/label>
 <select id="lang"><option value="zh-CN">涓枃</option><option value="en">English</option><option value="ja">鏃ユ湰瑾?/option><option value="ko">頃滉淡鞏?/option><option value="es">Espa帽ol</option><option value="fr">Fran莽ais</option><option value="de">Deutsch</option><option value="pt">Portugu锚s</option></select><button id="theme">馃寵</button></div></header>
-<section class="hero"><small data-t="eyebrow">鐒℃枡銉婚珮閫熴兓銉椼儵銈ゃ儛銈枫兗鍎厛</small><h1 data-t="xlsxTitle">Excel AI鍒嗘瀽</h1><p data-t="xlsxDesc">Excel/CSV琛ㄣ倰銈儍銉椼儹銉笺儔銇欍倠銇ㄣ€丄I銇屻儑銉笺偪銈ゃ兂銈点偆銉堛兓妤嫏銉儩銉笺儓銉昏唱鍟忓洖绛斻倰鑷嫊鐢熸垚</p></section>
+<section class="hero"><small data-t="eyebrow">鐒℃枡銉婚珮閫熴兓銉椼儵銈ゃ儛銈枫兗鍎厛</small><h1 data-t="xlsxTitle">Excel AI鍒嗘瀽</h1><p data-t="xlsxDesc">Excel/CSV琛ㄣ倰銈儍銉椼儹銉笺儔銇欍倠銇ㄣ€丄I銇屻儑銉笺偪銈ゃ兂銈点偆銉堛兓妤嫏銉儩銉笺儓銉昏唱鍟忓洖绛斻倰鑷嫊鐢熸垚</p></section><section class="aboutbox"><h2 data-t="aboutTitle">使い方</h2><p data-t="tip_ai">インターネット接続が必要です。1ファイル 5MB まで、処理後はすぐに削除されます。</p><p data-t="priv_cloud">ファイルは暗号化された API で一時的に処理され、処理後は保存されません。</p></section>
 
 <div id="xlsx-app">
   <div class="xa-notice" data-t="xlsxNotice">銇撱伄銉勩兗銉伅Gemini AI銈儵銈︺儔銇у垎鏋愩仐銇俱仚銆傝〃銉囥兗銈裤伅AI銈点兗銉愩兗銇偄銉冦儣銉兗銉夈仌銈屻伨銇欍€傛瀵嗐儑銉笺偪銇偄銉冦儣銉兗銉夈仐銇亜銇с亸銇犮仌銇勩€?xlsx / .xls / .csv 瀵惧繙銆?/div>
@@ -90,4 +90,354 @@ body.dark .xa-status.err{color:#f8b4b4}
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script>window.pageLang="ja"</script>
 <script src="../script.js?v=20260928c"></script>
-<script>!function(){const t=4e5,n=document.querySelector("#xlsx-app");if(!n)return;const s=n.querySelector("#xaFile"),a=n.querySelector(".fname"),o=n.querySelector("#xaSheets"),i=n.querySelector("#xaRun"),r=n.querySelector("#xaStop"),l=n.querySelector("#xaStatus"),c=n.querySelector("#xaOut"),d=n.querySelector("#xaModes"),u=n.querySelector("#xaQwrap"),h=n.querySelector("#xaQuestion");function p(){return window.__tt?window.__tt():e.en}let f="insight";const g=[["insight","xlsxModeInsight","xlsxModeInsightDesc"],["report","xlsxModeReport","xlsxModeReportDesc"],["ask","xlsxModeAsk","xlsxModeAskDesc"]];let m="",x=!1,y=0;async function b(e){if(e.name.toLowerCase().endsWith(".csv")){let t=await e.text();return 65279===t.charCodeAt(0)&&(t=t.slice(1)),{csv:t,info:""}}const t=await e.arrayBuffer(),n=XLSX.read(t),s=[];let a=0;for(const e of n.SheetNames){const t=n.Sheets[e],o=XLSX.utils.sheet_to_csv(t);if(!o.trim())continue;a+=o.split("\n").length,s.push(n.SheetNames.length>1?"【Sheet: "+e+"】\n"+o:o)}if(!s.length)throw new Error(p().xlsxEmptySheet||"no data");let o="";return n.SheetNames.length>1&&(o=(p().xlsxSheets||"Sheets: {n}").replace("{n}",n.SheetNames.length)),{csv:s.join("\n\n"),info:o}}const w={"zh-CN":"Chinese",en:"English",ja:"Japanese",ko:"Korean",es:"Spanish",fr:"French",de:"German",pt:"Portuguese"};let S=null;function v(e){return e.replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>").replace(/\*([^*\n]+)\*/g,"<i>$1</i>").replace(/`([^`\n]+)`/g,"<code>$1</code>")}function k(e){let t=e.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");const n=[];t=t.replace(/```\s*\n?([\s\S]*?)```/g,(e,t)=>(n.push("<pre><code>"+t.replace(/\n$/,"")+"</code></pre>"),"\0B"+(n.length-1)+"\0"));const s=t.split("\n");let a="",o=!1,i=!1,r=[],l=[];const c=()=>{l.length&&(a+="<p>"+v(l.join("<br>"))+"</p>",l=[])},d=()=>{o&&(a+="</ul>",o=!1,i=!1)},u=()=>{if(!r.length)return;const e=r.map(e=>{let t=e.trim();return t.startsWith("|")&&(t=t.slice(1)),t.endsWith("|")&&(t=t.slice(0,-1)),t.split("|").map(e=>e.trim())});if(e.length>=2){a+='<div class="mdtable"><table><thead><tr>'+e[0].map(e=>"<th>"+v(e)+"</th>").join("")+"</tr></thead><tbody>";for(let t=2;t<e.length;t++)a+="<tr>"+e[t].map(e=>"<td>"+v(e)+"</td>").join("")+"</tr>";a+="</tbody></table></div>"}else a+="<p>"+r.map(v).join("<br>")+"</p>";r=[]};for(const e of s){const t=e.trimEnd();if(/^\|.*\|/.test(t.trim())){c(),d(),r.push(t);continue}u();const s=t.trim().match(/^\x00B(\d+)\x00$/);if(s){c(),d(),a+=n[+s[1]];continue}const h=t.match(/^(#{1,6})\s+(.*)/);if(h){c(),d();const e=Math.min(h[1].length+1,6);a+="<h"+e+">"+v(h[2])+"</h"+e+">";continue}const p=t.match(/^[-*•]\s+(.*)/);if(p){c(),o&&!i||(d(),a+="<ul>",o=!0,i=!1),a+="<li>"+v(p[1])+"</li>";continue}const f=t.match(/^\d+[.、)]\s+(.*)/);f?(c(),o&&i||(d(),a+='<ul class="ol">',o=!0,i=!0),a+="<li>"+v(f[1])+"</li>"):t.trim()?l.push(t):(c(),d())}return u(),c(),d(),a=a.replace(/\x00B(\d+)\x00/g,(e,t)=>n[+t]),a}let L="",T=!1;function M(e,t){e?(l.style.display="block",l.textContent=e,l.classList.toggle("err",!!t)):l.style.display="none"}function q(){const e=p();i.disabled=!x||!!S,i.textContent="ask"===f&&L?e.xlsxAskAgain||"Ask again":e.xlsxRun||"Analyze"}function A(e){return(e/1048576).toFixed(2)+"MB"}n.querySelector(".xa-filelabel").addEventListener("click",function(e){e.target!==s&&(e.preventDefault(),e.stopPropagation(),s.click())},!0),s.onchange=async()=>{const e=s.files;if(!e||!e.length)return x=!1,m="",y=0,a.textContent=p().noFile||"",o.textContent="",i.disabled=!0,void n.querySelector(".xa-filelabel").classList.remove("has-file");if(!function(e){const t=p();let n=0;for(const s of e){if(s.size>5242880)return alert((t.fileTooLarge||"Single file exceeds 5MB: {n}").replace("{n}",s.name+" "+A(s.size))),!1;n+=s.size}return!(n>15728640&&(alert((t.totalTooLarge||"Total upload exceeds 15MB: {n}").replace("{n}",A(n))),1))}(e))return void(s.value="");const r=p();a.textContent=e.length>1?e.length+" "+(r.multiFilesLabel||"files"):e[0].name;try{o.textContent=r.xlsxParsing||"Parsing...";const s=[];y=e.length;for(let t=0;t<e.length;t++){const n=e[t],a=await b(n);e.length>1?s.push("【文件："+n.name+"】\n"+a.csv):s.push(a.csv)}m=s.join("\n\n"),x=!0,n.querySelector(".xa-filelabel").classList.add("has-file");const a=Math.round(m.length/1024);let i=(e.length>1?e.length+" "+(r.multiFilesLabel||"files"):e[0].name)+" · "+a+" KB";const l=m.split("\n").length;i+=" · "+(r.xlsxRows||"{n} rows").replace("{n}",l),(l>1500||m.length>t)&&(i+=" · "+(r.xlsxWillTruncate||"will be truncated")),o.textContent=i,L="",c.innerHTML='<div class="xa-empty">'+(r.xlsxEmpty||"")+"</div>",M("")}catch(e){x=!1,m="",y=0,o.innerHTML='<span style="color:#e53e3e">'+(r.xlsxParseErr||"Parse failed")+": "+e.message+"</span>"}q()},i.onclick=async function(){if(!x)return void alert(p().noFile||"no file");const e=p();let n="";if("ask"===f&&(n=h.value.trim(),!n))return alert(e.xlsxAskEmpty||"Please enter your question"),void h.focus();L="",c.innerHTML="",M(e.xlsxAnalyzing||"Analyzing...",!1),i.disabled=!0,r.style.display="inline-block";const s=f;let a=m,o=!1;if(a.length>t){const e=a.split("\n");let n=[],s=0;for(const a of e){if(s+a.length+1>t||n.length>1500)break;n.push(a),s+=a.length+1}a=n.join("\n"),o=!0}o&&M((e.xlsxTooLarge||"Data truncated")+" | "+e.xlsxAnalyzing,!1);const l=function(e,t,n){const s=window.pageLang||"zh-CN",a="zh-CN"===s,o=w[s]||"English";let i,r;if(i=a?"你是一位资深数据分析专家，擅长从表格数据中挖掘洞察并输出专业分析报告。":"You are a senior data analyst skilled at extracting insights from tabular data.","insight"===e)r=a?"请对以下表格数据进行全面分析，用中文输出，包含以下部分（用 markdown 格式，## 二级标题）：\n## 一、数据概览（行列规模、字段含义、数据质量：缺失值/重复/异常）\n## 二、关键统计（核心数值列的最大/最小/平均/合计，TOP 与 BOTTOM 排名）\n## 三、趋势与规律（时间趋势、结构占比、横向对比）\n## 四、异常与风险（离群值、明显短板、需重点关注的问题）\n## 五、行动建议（3-5 条具体可操作的建议）\n要求：结论先行、数字支撑、简洁专业。":"Analyze the tabular data below and respond in "+o+" with markdown sections: ## 1. Data Overview (dimensions, field meanings, data quality) ## 2. Key Statistics (max/min/avg/sum of numeric columns, top & bottom rankings) ## 3. Trends & Patterns (time trends, proportions, comparisons) ## 4. Anomalies & Risks ## 5. Action Recommendations (3-5 concrete items). Be concise and data-driven.";else if("report"===e)r=a?"请基于以下表格数据撰写一份正式的工作情况通报，用中文输出，要求：\n1. 标题概括主题（用 # 一级标题）\n2. 开头总述：整体完成情况、总量数据、时间范围\n3. 中段分项列举：表现好的点名表扬（含具体数字），滞后的点名提醒（含缺口数字），可用表格或列表呈现对比\n4. 结尾：下一步工作要求与督促措施\n语言正式、简洁有力、多用数字说话，用 markdown 格式。":"Based on the tabular data below, write a formal work report in "+o+" using markdown: # title summarizing the theme; an opening overview with totals; a middle section praising top performers and flagging laggards with concrete numbers (use tables or lists); a closing section with next-step requirements. Formal, concise, number-driven.";else{const e=(n||"").trim();r=a?"用户问题："+e+"\n请基于以下表格数据回答，要求：直接回答，先给结论再给依据，引用具体数字支撑；如数据不足以回答，明确说明缺什么信息。用中文回答。":"User question: "+e+"\nAnswer based on the tabular data below. Respond in "+o+": conclusion first, then evidence with specific numbers. If data is insufficient, say what is missing."}return i+"\n\n"+r+(y>1?a?"\n\n注意：以下包含 "+y+" 个文件的数据，请进行跨文件联合分析，对比各文件之间的差异与关联。\n":"\n\nNote: The data below contains "+y+" files. Please perform cross-file joint analysis, comparing differences and correlations.\n":"")+"\n\n表格数据（CSV 格式）：\n```\n"+t+"\n```"}(s,a,n);try{await async function(e,t){S=new AbortController;const n=await fetch("https://api.zhouyixuan.com/api/gemini/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:e}),signal:S.signal});if(!n.ok){let e="HTTP "+n.status;try{e=(await n.json()).error||e}catch(e){}throw new Error(e)}const s=n.body.getReader(),a=new TextDecoder;let o="";for(;;){const{done:e,value:n}=await s.read();if(e)break;let i;for(o+=a.decode(n,{stream:!0}).replace(/\r/g,"");(i=o.indexOf("\n\n"))>=0;){const e=o.substring(0,i);o=o.substring(i+2);for(const n of e.split("\n"))if(n.startsWith("data:")){const e=n.substring(5).trim();if(!e||"[DONE]"===e)continue;try{const n=JSON.parse(e);if(n.candidates&&n.candidates[0]&&n.candidates[0].content&&n.candidates[0].content.parts)for(const e of n.candidates[0].content.parts)e.text&&t(e.text);if(n.error)throw new Error(n.error.message||"stream error")}catch(e){if(!(e instanceof SyntaxError))throw e}}}}}(l,e=>{L+=e,T||(T=!0,requestAnimationFrame(()=>{T=!1,c.innerHTML=k(L)+'<span class="xa-cursor"></span>'}))}),c.innerHTML=k(L),M(e.xlsxDone||"Done",!1)}catch(t){"AbortError"===t.name?(c.innerHTML=k(L)||'<div class="xa-empty">'+(e.xlsxStopped||"Stopped")+"</div>",M(e.xlsxStopped||"Stopped",!1)):(c.innerHTML=k(L),M((e.xlsxFailed||"Failed")+": "+t.message,!0))}finally{S=null,r.style.display="none",q()}},r.onclick=()=>{S&&S.abort()},function(){const e=p();d.innerHTML="",g.forEach(t=>{const n=document.createElement("button");n.type="button",n.className="szbtn"+(t[0]===f?" active":""),n.innerHTML=(e[t[1]]||t[1])+'<span class="mdesc">'+(e[t[2]]||t[2])+"</span>",n.dataset.v=t[0],n.onclick=()=>{f=t[0],d.querySelectorAll(".szbtn").forEach(e=>e.classList.remove("active")),n.classList.add("active"),u.classList.toggle("show","ask"===f),q()},d.appendChild(n)})}(),function(){const e=p(),t=h;t&&e.xlsxQuestionPh&&(t.placeholder=e.xlsxQuestionPh)}(),q()}();</script></body></html>
+<script>
+(function(){
+const WORKER_URL="https://api.zhouyixuan.com";
+const MAX_CHARS=400000;    // CSV 鍙戦€佺粰 AI 鐨勫瓧绗︿笂闄?const MAX_ROWS=1500;       // 琛屾暟涓婇檺锛堣秴鍑烘埅鏂級
+
+const container=document.querySelector('#xlsx-app');
+if(!container)return;
+const fi=container.querySelector('#xaFile');
+const fl=container.querySelector('.fname');
+const sheetsEl=container.querySelector('#xaSheets');
+const runBtn=container.querySelector('#xaRun');
+const stopBtn=container.querySelector('#xaStop');
+const statusEl=container.querySelector('#xaStatus');
+const outEl=container.querySelector('#xaOut');
+const modesEl=container.querySelector('#xaModes');
+const qwrap=container.querySelector('#xaQwrap');
+const qinput=container.querySelector('#xaQuestion');
+
+function T(){return window.__tt?window.__tt():e.en}
+// 闈欐€?data-t 鏂囨 + 鍔ㄦ€佸崰浣嶇琛ュ厖
+function applyText(){
+  const t=T();
+  const q=qinput;
+  if(q&&t.xlsxQuestionPh)q.placeholder=t.xlsxQuestionPh;
+}
+
+/* ===== 妯″紡鎸夐挳 ===== */
+let curMode='insight';
+const MODES=[['insight','xlsxModeInsight','xlsxModeInsightDesc'],['report','xlsxModeReport','xlsxModeReportDesc'],['ask','xlsxModeAsk','xlsxModeAskDesc']];
+function buildModes(){
+  const t=T();
+  modesEl.innerHTML='';
+  MODES.forEach(m=>{
+    const b=document.createElement('button');
+    b.type='button';b.className='szbtn'+(m[0]===curMode?' active':'');
+    b.innerHTML=(t[m[1]]||m[1])+'<span class="mdesc">'+(t[m[2]]||m[2])+'</span>';
+    b.dataset.v=m[0];
+    b.onclick=()=>{
+      curMode=m[0];
+      modesEl.querySelectorAll('.szbtn').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      qwrap.classList.toggle('show',curMode==='ask');
+      updateRunBtn();
+    };
+    modesEl.appendChild(b);
+  });
+}
+
+/* ===== 鏂囦欢瑙ｆ瀽 鈫?CSV 鏂囨湰 ===== */
+let csvCache='';   // 褰撳墠鏂囦欢鐨?CSV锛堝惈 sheet 鏍囨敞锛夛紝缂撳瓨渚涜繛缁彁闂?let fileLoaded=false;
+let fileCount=0;
+
+async function parseToCsv(file){
+  const name=file.name.toLowerCase();
+  if(name.endsWith('.csv')){
+    let text=await file.text();
+    if(text.charCodeAt(0)===0xFEFF)text=text.slice(1);
+    return {csv:text,info:''};
+  }
+  const buf=await file.arrayBuffer();
+  const wb=XLSX.read(buf);
+  const parts=[];
+  let totalRows=0;
+  for(const sn of wb.SheetNames){
+    const ws=wb.Sheets[sn];
+    const csv=XLSX.utils.sheet_to_csv(ws);
+    if(!csv.trim())continue;
+    const rows=csv.split('\n').length;
+    totalRows+=rows;
+    parts.push(wb.SheetNames.length>1?('銆怱heet: '+sn+'銆慭n'+csv):csv);
+  }
+  if(!parts.length)throw new Error(T().xlsxEmptySheet||'no data');
+  let info='';
+  if(wb.SheetNames.length>1){
+    info=(T().xlsxSheets||'Sheets: {n}').replace('{n}',wb.SheetNames.length);
+  }
+  return {csv:parts.join('\n\n'),info:info};
+}
+
+/* ===== prompt 鏋勫缓 ===== */
+const LANG_NAME={ 'zh-CN':'Chinese','en':'English','ja':'Japanese','ko':'Korean','es':'Spanish','fr':'French','de':'German','pt':'Portuguese' };
+function buildPrompt(mode,csv,question){
+  const pgLang=(window.pageLang||'zh-CN');
+  const zh=(pgLang==='zh-CN');
+  const langName=LANG_NAME[pgLang]||'English';
+  let sys;
+  if(zh){
+    sys='浣犳槸涓€浣嶈祫娣辨暟鎹垎鏋愪笓瀹讹紝鎿呴暱浠庤〃鏍兼暟鎹腑鎸栨帢娲炲療骞惰緭鍑轰笓涓氬垎鏋愭姤鍛娿€?;
+  }else{
+    sys='You are a senior data analyst skilled at extracting insights from tabular data.';
+  }
+  let task;
+  if(mode==='insight'){
+    task=zh
+      ?'璇峰浠ヤ笅琛ㄦ牸鏁版嵁杩涜鍏ㄩ潰鍒嗘瀽锛岀敤涓枃杈撳嚭锛屽寘鍚互涓嬮儴鍒嗭紙鐢?markdown 鏍煎紡锛?# 浜岀骇鏍囬锛夛細\n## 涓€銆佹暟鎹瑙堬紙琛屽垪瑙勬ā銆佸瓧娈靛惈涔夈€佹暟鎹川閲忥細缂哄け鍊?閲嶅/寮傚父锛塡n## 浜屻€佸叧閿粺璁★紙鏍稿績鏁板€煎垪鐨勬渶澶?鏈€灏?骞冲潎/鍚堣锛孴OP 涓?BOTTOM 鎺掑悕锛塡n## 涓夈€佽秼鍔夸笌瑙勫緥锛堟椂闂磋秼鍔裤€佺粨鏋勫崰姣斻€佹í鍚戝姣旓級\n## 鍥涖€佸紓甯镐笌椋庨櫓锛堢缇ゅ€笺€佹槑鏄剧煭鏉裤€侀渶閲嶇偣鍏虫敞鐨勯棶棰橈級\n## 浜斻€佽鍔ㄥ缓璁紙3-5 鏉″叿浣撳彲鎿嶄綔鐨勫缓璁級\n瑕佹眰锛氱粨璁哄厛琛屻€佹暟瀛楁敮鎾戙€佺畝娲佷笓涓氥€?
+      :'Analyze the tabular data below and respond in '+langName+' with markdown sections: ## 1. Data Overview (dimensions, field meanings, data quality) ## 2. Key Statistics (max/min/avg/sum of numeric columns, top & bottom rankings) ## 3. Trends & Patterns (time trends, proportions, comparisons) ## 4. Anomalies & Risks ## 5. Action Recommendations (3-5 concrete items). Be concise and data-driven.';
+  }else if(mode==='report'){
+    task=zh
+      ?'璇峰熀浜庝互涓嬭〃鏍兼暟鎹挵鍐欎竴浠芥寮忕殑宸ヤ綔鎯呭喌閫氭姤锛岀敤涓枃杈撳嚭锛岃姹傦細\n1. 鏍囬姒傛嫭涓婚锛堢敤 # 涓€绾ф爣棰橈級\n2. 寮€澶存€昏堪锛氭暣浣撳畬鎴愭儏鍐点€佹€婚噺鏁版嵁銆佹椂闂磋寖鍥碶n3. 涓鍒嗛」鍒椾妇锛氳〃鐜板ソ鐨勭偣鍚嶈〃鎵紙鍚叿浣撴暟瀛楋級锛屾粸鍚庣殑鐐瑰悕鎻愰啋锛堝惈缂哄彛鏁板瓧锛夛紝鍙敤琛ㄦ牸鎴栧垪琛ㄥ憟鐜板姣擻n4. 缁撳熬锛氫笅涓€姝ュ伐浣滆姹備笌鐫ｄ績鎺柦\n璇█姝ｅ紡銆佺畝娲佹湁鍔涖€佸鐢ㄦ暟瀛楄璇濓紝鐢?markdown 鏍煎紡銆?
+      :'Based on the tabular data below, write a formal work report in '+langName+' using markdown: # title summarizing the theme; an opening overview with totals; a middle section praising top performers and flagging laggards with concrete numbers (use tables or lists); a closing section with next-step requirements. Formal, concise, number-driven.';
+  }else{
+    const q=(question||'').trim();
+    task=zh
+      ?('鐢ㄦ埛闂锛?+q+'\n璇峰熀浜庝互涓嬭〃鏍兼暟鎹洖绛旓紝瑕佹眰锛氱洿鎺ュ洖绛旓紝鍏堢粰缁撹鍐嶇粰渚濇嵁锛屽紩鐢ㄥ叿浣撴暟瀛楁敮鎾戯紱濡傛暟鎹笉瓒充互鍥炵瓟锛屾槑纭鏄庣己浠€涔堜俊鎭€傜敤涓枃鍥炵瓟銆?)
+      :('User question: '+q+'\nAnswer based on the tabular data below. Respond in '+langName+': conclusion first, then evidence with specific numbers. If data is insufficient, say what is missing.');
+  }
+  const multiNote=fileCount>1?(zh?'\n\n娉ㄦ剰锛氫互涓嬪寘鍚?'+fileCount+' 涓枃浠剁殑鏁版嵁锛岃杩涜璺ㄦ枃浠惰仈鍚堝垎鏋愶紝瀵规瘮鍚勬枃浠朵箣闂寸殑宸紓涓庡叧鑱斻€俓n':'\n\nNote: The data below contains '+fileCount+' files. Please perform cross-file joint analysis, comparing differences and correlations.\n'):'';
+  return sys+'\n\n'+task+multiNote+'\n\n琛ㄦ牸鏁版嵁锛圕SV 鏍煎紡锛夛細\n``\n'+csv+'\n``';
+}
+
+/* ===== SSE 娴佸紡璇锋眰 ===== */
+let aborter=null;
+async function streamAsk(prompt,onDelta){
+  aborter=new AbortController();
+  const resp=await fetch(WORKER_URL+'/api/gemini/ask',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({prompt:prompt}),
+    signal:aborter.signal
+  });
+  if(!resp.ok){
+    let msg='HTTP '+resp.status;
+    try{const j=await resp.json();msg=j.error||msg}catch(err){}
+    throw new Error(msg);
+  }
+  const reader=resp.body.getReader();
+  const dec=new TextDecoder();
+  let buf='';
+  for(;;){
+    const {done,value}=await reader.read();
+    if(done)break;
+    buf+=dec.decode(value,{stream:true}).replace(/\r/g,'');
+    let idx;
+    while((idx=buf.indexOf('\n\n'))>=0){
+      const chunk=buf.substring(0,idx);
+      buf=buf.substring(idx+2);
+      for(const line of chunk.split('\n')){
+        if(line.startsWith('data:')){
+          const payload=line.substring(5).trim();
+          if(!payload||payload==='[DONE]')continue;
+          try{
+            const j=JSON.parse(payload);
+            if(j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts){
+              for(const p of j.candidates[0].content.parts){if(p.text)onDelta(p.text)}
+            }
+            if(j.error)throw new Error(j.error.message||'stream error');
+          }catch(err){if(err instanceof SyntaxError){}else throw err}
+        }
+      }
+    }
+  }
+}
+
+/* ===== 杞婚噺 markdown 娓叉煋 ===== */
+function inline(t){
+  return t.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>')
+    .replace(/\*([^*\n]+)\*/g,'<i>$1</i>')
+    .replace(/`([^`\n]+)`/g,'<code>$1</code>');
+}
+function mdRender(src){
+  const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  let text=esc(src);
+  const codeBlocks=[];
+  text=text.replace(/```\s*\n?([\s\S]*?)```/g,(m,code)=>{
+    codeBlocks.push('<pre><code>'+code.replace(/\n$/,'')+'</code></pre>');
+    return '\x00B'+(codeBlocks.length-1)+'\x00';
+  });
+  const lines=text.split('\n');
+  let html='',inList=false,listOl=false,tableBuf=[],para=[];
+  const flushPara=()=>{if(para.length){html+='<p>'+inline(para.join('<br>'))+'</p>';para=[]}};
+  const flushList=()=>{if(inList){html+='</ul>';inList=false;listOl=false}};
+  const flushTable=()=>{
+    if(!tableBuf.length)return;
+    const rows=tableBuf.map(r=>{
+      let s=r.trim();
+      if(s.startsWith('|'))s=s.slice(1);
+      if(s.endsWith('|'))s=s.slice(0,-1);
+      return s.split('|').map(c=>c.trim());
+    });
+    if(rows.length>=2){
+      html+='<div class="mdtable"><table><thead><tr>'+rows[0].map(h=>'<th>'+inline(h)+'</th>').join('')+'</tr></thead><tbody>';
+      for(let i=2;i<rows.length;i++){
+        html+='<tr>'+rows[i].map(c=>'<td>'+inline(c)+'</td>').join('')+'</tr>';
+      }
+      html+='</tbody></table></div>';
+    }else{
+      html+='<p>'+tableBuf.map(inline).join('<br>')+'</p>';
+    }
+    tableBuf=[];
+  };
+  for(const raw of lines){
+    const line=raw.trimEnd();
+    if(/^\|.*\|/.test(line.trim())){flushPara();flushList();tableBuf.push(line);continue}
+    flushTable();
+    const ph=line.trim().match(/^\x00B(\d+)\x00$/);
+    if(ph){flushPara();flushList();html+=codeBlocks[+ph[1]];continue}
+    const h=line.match(/^(#{1,6})\s+(.*)/);
+    if(h){flushPara();flushList();const lv=Math.min(h[1].length+1,6);html+='<h'+lv+'>'+inline(h[2])+'</h'+lv+'>';continue}
+    const ul=line.match(/^[-*鈥\s+(.*)/);
+    if(ul){flushPara();if(!inList||listOl){flushList();html+='<ul>';inList=true;listOl=false}html+='<li>'+inline(ul[1])+'</li>';continue}
+    const olm=line.match(/^\d+[.銆?]\s+(.*)/);
+    if(olm){flushPara();if(!inList||!listOl){flushList();html+='<ul class="ol">';inList=true;listOl=true}html+='<li>'+inline(olm[1])+'</li>';continue}
+    if(!line.trim()){flushPara();flushList();continue}
+    para.push(line);
+  }
+  flushTable();flushPara();flushList();
+  html=html.replace(/\x00B(\d+)\x00/g,(m,i)=>codeBlocks[+i]);
+  return html;
+}
+
+/* ===== 涓绘祦绋?===== */
+let acc='';       // 褰撳墠杈撳嚭绱Н鏂囨湰
+let rafPending=false;
+
+function renderStreaming(){
+  if(rafPending)return;
+  rafPending=true;
+  requestAnimationFrame(()=>{
+    rafPending=false;
+    outEl.innerHTML=mdRender(acc)+'<span class="xa-cursor"></span>';
+  });
+}
+
+function setStatus(msg,err){
+  if(!msg){statusEl.style.display='none';return}
+  statusEl.style.display='block';
+  statusEl.textContent=msg;
+  statusEl.classList.toggle('err',!!err);
+}
+
+function updateRunBtn(){
+  const t=T();
+  runBtn.disabled=!fileLoaded||!!aborter;
+  if(curMode==='ask'&&acc){
+    runBtn.textContent=t.xlsxAskAgain||'Ask again';
+  }else{
+    runBtn.textContent=t.xlsxRun||'Analyze';
+  }
+}
+
+async function run(){
+  if(!fileLoaded){alert(T().noFile||'no file');return}
+  const t=T();
+  let question='';
+  if(curMode==='ask'){
+    question=qinput.value.trim();
+    if(!question){alert(t.xlsxAskEmpty||'Please enter your question');qinput.focus();return}
+  }
+  acc='';
+  outEl.innerHTML='';
+  setStatus((t.xlsxAnalyzing||'Analyzing...'),false);
+  runBtn.disabled=true;
+  stopBtn.style.display='inline-block';
+  const mode=curMode;
+  let csv=csvCache;
+  let truncated=false;
+  if(csv.length>MAX_CHARS){
+    const lines=csv.split('\n');
+    let cut=[],len=0;
+    for(const ln of lines){
+      if(len+ln.length+1>MAX_CHARS||cut.length>MAX_ROWS)break;
+      cut.push(ln);len+=ln.length+1;
+    }
+    csv=cut.join('\n');truncated=true;
+  }
+  if(truncated)setStatus((t.xlsxTooLarge||'Data truncated')+' | '+t.xlsxAnalyzing,false);
+  const prompt=buildPrompt(mode,csv,question);
+  try{
+    await streamAsk(prompt,delta=>{
+      acc+=delta;
+      renderStreaming();
+    });
+    outEl.innerHTML=mdRender(acc);
+    setStatus(t.xlsxDone||'Done',false);
+  }catch(err){
+    if(err.name==='AbortError'){
+      outEl.innerHTML=mdRender(acc)||'<div class="xa-empty">'+(t.xlsxStopped||'Stopped')+'</div>';
+      setStatus(t.xlsxStopped||'Stopped',false);
+    }else{
+      outEl.innerHTML=mdRender(acc);
+      setStatus((t.xlsxFailed||'Failed')+': '+err.message,true);
+    }
+  }finally{
+    aborter=null;
+    stopBtn.style.display='none';
+    updateRunBtn();
+  }
+}
+
+/* ===== 浜嬩欢缁戝畾 ===== */
+/* ===== File size limit: 5MB per file / 15MB total ===== */
+const MAX_FILE_MB=5, MAX_TOTAL_MB=15;
+function fmtMB(b){return (b/1048576).toFixed(2)+'MB'}
+function checkSize(files){
+  const t=T();
+  let total=0;
+  for(const f of files){
+    if(f.size>MAX_FILE_MB*1048576){
+      alert((t.fileTooLarge||'Single file exceeds 5MB: {n}').replace('{n}',f.name+' '+fmtMB(f.size)));
+      return false;
+    }
+    total+=f.size;
+  }
+  if(total>MAX_TOTAL_MB*1048576){
+    alert((t.totalTooLarge||'Total upload exceeds 15MB: {n}').replace('{n}',fmtMB(total)));
+    return false;
+  }
+  return true;
+}
+
+container.querySelector('.xa-filelabel').addEventListener('click',function(e){ if(e.target===fi)return; e.preventDefault();e.stopPropagation(); fi.click(); },true); 
+fi.onchange=async()=>{
+  const files=fi.files;
+  if(!files||!files.length){fileLoaded=false;csvCache='';fileCount=0;fl.textContent=T().noFile||'';sheetsEl.textContent='';runBtn.disabled=true;container.querySelector('.xa-filelabel').classList.remove('has-file');return}
+  if(!checkSize(files)){fi.value='';return}
+  const t=T();
+  fl.textContent=files.length>1?(files.length+' '+(t.multiFilesLabel||'files')):files[0].name;
+  try{
+    sheetsEl.textContent=t.xlsxParsing||'Parsing...';
+    const parts=[];fileCount=files.length;
+    for(let i=0;i<files.length;i++){
+      const f=files[i];
+      const r=await parseToCsv(f);
+      if(files.length>1)parts.push('銆愭枃浠讹細'+f.name+'銆慭n'+r.csv);
+      else parts.push(r.csv);
+    }
+    csvCache=parts.join('\n\n');
+    fileLoaded=true;
+    container.querySelector('.xa-filelabel').classList.add('has-file');
+    const sizeKb=Math.round(csvCache.length/1024);
+    let infoTxt=(files.length>1?(files.length+' '+(t.multiFilesLabel||'files')):files[0].name)+' 路 '+sizeKb+' KB';
+    const rows=csvCache.split('\n').length;
+    infoTxt+=' 路 '+(t.xlsxRows||'{n} rows').replace('{n}',rows);
+    if(rows>MAX_ROWS||csvCache.length>MAX_CHARS)infoTxt+=' 路 '+(t.xlsxWillTruncate||'will be truncated');
+    sheetsEl.textContent=infoTxt;
+    acc='';outEl.innerHTML='<div class="xa-empty">'+(t.xlsxEmpty||'')+'</div>';setStatus('');
+  }catch(err){
+    fileLoaded=false;csvCache='';fileCount=0;
+    sheetsEl.innerHTML='<span style="color:#e53e3e">'+(t.xlsxParseErr||'Parse failed')+': '+err.message+'</span>';
+  }
+  updateRunBtn();
+};
+runBtn.onclick=run;
+stopBtn.onclick=()=>{if(aborter)aborter.abort()};
+
+/* 鍒濆鍖?*/
+buildModes();
+applyText();
+updateRunBtn();
+})();
+</script></body></html>
