@@ -712,7 +712,7 @@ function __bindQrdecode() {
 }
 
 /* ===== 新增工具：PDF朗读 / Excel公式生成器 / 条形码生成 / LaTeX公式编辑 / CSV乱码修复（2026-12-04） ===== */
-function __nt_lang(map) { return map[n] || map.en || map["zh-CN"]; }
+function __nt_lang(map) { var k = (n === "zh-CN" || n === "zh-TW" || n === "zh") ? "zh" : n; return map[k] || map[n] || map.en || map["zh-CN"]; }
 
 /* ---------- 1. PDF 朗读 ---------- */
 function __bindPdftts() {
@@ -813,7 +813,7 @@ function __bindExcelformula() {
     sep: { zh: "分隔符", en: "Separator", ja: "区切り", ko: "구분자", es: "Separador", fr: "Séparateur", de: "Trenner", pt: "Separador" },
     order: { zh: "排序方式(0降/1升)", en: "Order (0 desc/1 asc)", ja: "順序(0降/1昇)", ko: "정렬(0내림/1오름)", es: "Orden (0 desc/1 asc)", fr: "Ordre (0 desc/1 asc)", de: "Reihenfolge (0 ab/1 auf)", pt: "Ordem (0 desc/1 asc)" }
   };
-  function PL(k) { var m = P[k]; return m ? (m[n] || m.en) : k; }
+  function PL(k) { var m = P[k]; if (!m) return k; var kk = (n === "zh-CN" || n === "zh-TW" || n === "zh") ? "zh" : n; return m[kk] || m[n] || m.en; }
   var F = [
     { id: "sum", fn: "SUM", lab: { zh: "求和", en: "Sum", ja: "合計", ko: "합계", es: "Suma", fr: "Somme", de: "Summe", pt: "Soma" }, kw: ["求和", "合计", "总和", "相加", "sum"], pa: ["range"], ex: "=SUM(A1:A100)", b: function (p) { return "=SUM(" + p.range + ")"; }, xp: { zh: "对区域内数值求和", en: "Sum numbers in a range", ja: "範囲内の数値を合計", ko: "범위 숫자 합계", es: "Suma números en un rango", fr: "Somme les nombres d'une plage", de: "Summiert Zahlen im Bereich", pt: "Soma números no intervalo" } },
     { id: "sumif", fn: "SUMIF", lab: { zh: "条件求和", en: "Sum if", ja: "条件付き合計", ko: "조건 합계", es: "Sumar si", fr: "Somme si", de: "Summe wenn", pt: "Soma se" }, kw: ["条件求和", "满足", "大于", "小于", "sumif"], pa: ["range", "criteria", "sumrange"], ex: '=SUMIF(A:A,">100",B:B)', b: function (p) { return "=SUMIF(" + p.range + "," + p.criteria + (p.sumrange ? "," + p.sumrange : "") + ")"; }, xp: { zh: "对满足条件的行求和（求和区域可省略）", en: "Sum rows meeting a criteria", ja: "条件を満たす行を合計", ko: "조건 충족 행 합계", es: "Suma filas que cumplen criterio", fr: "Somme les lignes selon critère", de: "Summiert Zeilen nach Kriterium", pt: "Soma linhas conforme critério" } },
